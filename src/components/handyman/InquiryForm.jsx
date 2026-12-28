@@ -1,6 +1,17 @@
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 
+const PRESET_PROJECT_TYPES = [
+  "General Inquiry",
+  "Custom Carpentry & Woodwork",
+  "Bathroom & Vanity Updates",
+  "Staircase & Railing",
+  "Outdoor & Garden Builds",
+  "Play Area & Custom Builds",
+  "Home Repairs & Installations",
+  "Other",
+];
+
 const InquiryForm = ({ initialProjectType = "" }) => {
   const formRef = useRef();
   const lastSubmitRef = useRef(0);
@@ -87,7 +98,7 @@ const InquiryForm = ({ initialProjectType = "" }) => {
           to_email: "monizri@gmail.com",
           message: fullMessage,
         },
-        publicKey
+        { publicKey }
       )
       .then(
         () => {
@@ -272,14 +283,14 @@ const InquiryForm = ({ initialProjectType = "" }) => {
                   onChange={handleChange}
                   className="bg-black-100 border border-white/10 focus:border-[#915eff] rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors"
                 >
-                  <option value="General Inquiry">General Inquiry</option>
-                  <option value="Bathroom & Vanity Remodel">Bathroom & Vanity Remodel</option>
-                  <option value="Staircase & Railing">Staircase & Railing</option>
-                  <option value="Custom Carpentry & Built-Ins">Custom Carpentry & Built-Ins</option>
-                  <option value="Garden & Outdoor Builds">Garden & Outdoor Builds</option>
-                  <option value="Play Area & Custom Builds">Play Area & Custom Builds</option>
-                  <option value="Home Repairs & Maintenance">Home Repairs & Maintenance</option>
-                  <option value="Other">Other</option>
+                  {form.projectType && !PRESET_PROJECT_TYPES.includes(form.projectType) && (
+                    <option value={form.projectType}>{form.projectType}</option>
+                  )}
+                  {PRESET_PROJECT_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
                 </select>
               </div>
 

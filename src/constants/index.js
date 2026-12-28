@@ -1,25 +1,9 @@
 import {
-  mobile,
-  backend,
   creator,
-  web,
-  javascript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  git,
-  docker,
-  carrent,
-  jobit,
-  tripguide,
   fastforward,
   launchacademy,
   monsterworldwide,
   citizens,
-  storybook,
   modernReactSite,
   ecommerce,
   crowdFundingBlockChain,
@@ -40,68 +24,6 @@ export const navLinks = [
   {
     id: "contact",
     title: "Contact",
-  },
-];
-
-const services = [
-  {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "React Native Developer",
-    icon: mobile,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-  {
-    title: "Content Creator",
-    icon: creator,
-  },
-];
-
-const technologies = [
-  {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
-  {
-    name: "storybook",
-    icon: storybook,
   },
 ];
 
@@ -127,12 +49,12 @@ const experiences = [
     iconBg: "#383E56",
     date: "Nov 2020 - Mar 2023",
     bullets: [
-      "Built three large healthcare calculators apps used by over 1500 sales reps using React, CSS and Redux.",
-      "Cut development time in half by building a component library Storybook and Material UI",
-      "Supported a large enterprise website Boston-area hospital with over 300,000 monthly visitors. Worked with stakeholders to incorporate their needs and demo changes.",
-      "Built over 20 different CI/CD pipelines for 7 sites using Azure DevOps. Pipelines kicked off visual regression testing and greatly improved release quality.",
-      "Collaborating with cross-functional teams including designers,and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
+      "Built three large healthcare calculator apps used by over 1,500 sales reps using React, CSS, and Redux.",
+      "Cut development time in half by building a component library with Storybook and Material UI.",
+      "Supported a large enterprise Boston-area hospital website with over 300,000 monthly visitors, working closely with stakeholders to incorporate their needs and demo changes.",
+      "Built over 20 CI/CD pipelines for 7 sites using Azure DevOps, triggering visual regression testing to improve release quality.",
+      "Collaborated with cross-functional teams including designers and other developers to ship high-quality products.",
+      "Implemented responsive design and ensured cross-browser compatibility.",
     ],
   },
   {
@@ -143,8 +65,8 @@ const experiences = [
     date: "March 2020 - June 2020",
     bullets: [
       "Participated in an intensive web development bootcamp practicing full-stack development.",
-      "Built web apps using ReactJS and Utilized CSS/SCSS with Foundation for styling.",
-      "Developed a Rails back-end with PostgreSQL database and serialized API endpoints.",
+      "Built web apps using React and styled interfaces with CSS/SCSS and Foundation.",
+      "Developed a Rails back-end with a PostgreSQL database and serialized API endpoints.",
     ],
   },
   {
@@ -154,9 +76,9 @@ const experiences = [
     iconBg: "#E6DEDD",
     date: "Apr 2015 - Oct 2019",
     bullets: [
-      "Cut Support requests by 70% by analyzing order data using Salesforce and VBA skills to point out bottlenecks in Salesforce adoption.",
-      "Designed and executed end to end testing for recent Salesforce Lightning deployment.",
-      "Worked on a cross-functional Agile SCRUM team to address impending issues or initiatives logged in JIRA.",
+      "Cut support requests by 70% by analyzing order data using Salesforce and VBA to identify bottlenecks in Salesforce adoption.",
+      "Designed and executed end-to-end testing for the Salesforce Lightning deployment.",
+      "Worked on a cross-functional Agile SCRUM team to resolve operational issues and initiatives tracked in JIRA.",
     ],
   },
   {
@@ -166,43 +88,16 @@ const experiences = [
     iconBg: "#E6DEDD",
     date: "Jan 2007 - Oct 2014",
     bullets: [
-      "Reduced processing time by 80%, after Access databases needed to monitor and report portfolio analytics monthly.",
-      "Defined, researched, and resolved miscellaneous trade and asset issues with brokers and internal customers.",
+      "Reduced processing time by 80% by building Access databases to monitor and report monthly portfolio analytics.",
+      "Defined, researched, and resolved trade and asset issues with brokers and internal stakeholders.",
     ],
-  },
-];
-
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but RickTesmin proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Rick does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
   },
 ];
 
 const projects = [
   {
     name: "Modern React Landing Page",
-    description: "Modern example of a single React Landing Page.",
+    description: "Modern example of a responsive React landing page.",
     tags: [
       {
         name: "react",
@@ -218,9 +113,9 @@ const projects = [
     project_url: "https://main.dy8ptiuetuxsx.amplifyapp.com/",
   },
   {
-    name: "ecommerce site",
+    name: "E-Commerce Site",
     description:
-      "Modern Ecommerce site built using NextJS for the front end and I built a Content Management System using Sanity. Finally, I was able to implement payment functionality using Stripe's API.",
+      "Modern e-commerce storefront built with Next.js on the front end, Sanity as a headless Content Management System, and Stripe API payment integration.",
     tags: [
       {
         name: "NextJS",
@@ -240,9 +135,9 @@ const projects = [
     project_url: "https://ecommerce-app-mattmoniz.vercel.app/",
   },
   {
-    name: "Blockchain Crowdfunding site",
+    name: "Blockchain Crowdfunding Site",
     description:
-      "Demo Blockchain crowd funding site which allows users to create ro donate to demo campaigns using fake cryptocurrency.",
+      "Demo blockchain crowdfunding app that allows users to create or donate to demo campaigns using test cryptocurrency.",
     tags: [
       {
         name: "React",
@@ -264,7 +159,7 @@ const projects = [
   {
     name: "OpenAI Article Summarizer",
     description:
-      "This page takes a URL to an lengthy article and summarizes it ",
+      "Web app that takes the URL of a lengthy article and generates a concise AI-powered summary.",
     tags: [
       {
         name: "React",
@@ -285,4 +180,4 @@ const projects = [
   },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+export { experiences, projects };

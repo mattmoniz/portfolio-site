@@ -90,7 +90,9 @@ function checkSecretsAndCredentials(files) {
       fail("Secrets & Credentials", `.env file is tracked in git: ${trackedEnv}`);
       foundLeak = true;
     }
-  } catch {}
+  } catch {
+    // Ignore if git is unavailable
+  }
 
   if (!foundLeak) {
     pass("Secrets & Credentials", "Zero leaked tokens, private keys, or hardcoded passcodes in codebase.");

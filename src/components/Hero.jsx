@@ -1,7 +1,4 @@
-import React from 'react'
-import {motion} from 'framer-motion'
-
-import { styles } from '../styles';
+import { styles } from "../styles";
 
 const Hero = () => {
   return (
@@ -16,18 +13,17 @@ const Hero = () => {
 
         <div>
           <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className="text-[#915eff]"> Matt</span>
+            Hi, I&apos;m <span className="text-[#915eff]">Matt</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I'm a web developer specializing in Javascript applications{" "}
+            I&apos;m a web developer specializing in JavaScript applications{" "}
             <br className="hidden sm:block" />
             using libraries like React.
           </p>
         </div>
       </div>
-      {/* <ComputersCanvas /> */}
     </section>
   );
-}
+};
 
-export default Hero
+export default Hero;

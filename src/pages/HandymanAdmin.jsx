@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import initialLiveProjects from "../data/projects.json";
 import initialStagedProjects from "../data/stagedProjects.json";
@@ -107,9 +107,24 @@ const HandymanAdmin = () => {
     }
   };
 
-  // Initialize Google Identity Services
+  // Set admin route title
+  useEffect(() => {
+    document.title = "Handyman Admin Portal – Matt Moniz";
+  }, []);
+
+  // Dynamically load & initialize Google Identity Services only on the Admin route
   useEffect(() => {
     if (isAuthenticated) return;
+
+    const GSI_SCRIPT_ID = "google-gsi-client";
+    if (!document.getElementById(GSI_SCRIPT_ID)) {
+      const script = document.createElement("script");
+      script.id = GSI_SCRIPT_ID;
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      document.body.appendChild(script);
+    }
 
     let timer;
     const tryInitGoogle = () => {
@@ -465,7 +480,9 @@ const HandymanAdmin = () => {
         }),
       });
       setPublishMessage("✅ Updated project card display order on live site!");
-    } catch {}
+    } catch {
+      setPublishMessage("❌ Could not update display order on live site.");
+    }
   };
 
   // Reorder photo inside a live project

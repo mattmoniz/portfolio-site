@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   handymanProjects,
@@ -8,8 +8,11 @@ import {
 } from "../data/handymanProjects";
 import ProjectCard from "../components/handyman/ProjectCard";
 import ProjectModal from "../components/handyman/ProjectModal";
-import ProjectEditModal from "../components/handyman/ProjectEditModal";
 import InquiryForm from "../components/handyman/InquiryForm";
+
+const ProjectEditModal = import.meta.env.DEV
+  ? lazy(() => import("../components/handyman/ProjectEditModal"))
+  : null;
 
 const CLOUD_PROJECTS_URL =
   "https://raw.githubusercontent.com/mattmoniz/portfolio-site/main/src/data/projects.json";
@@ -23,9 +26,20 @@ const Handyman = () => {
   const [editingProject, setEditingProject] = useState(null);
   const [inquiryType, setInquiryType] = useState("");
 
+  // Dynamic page title for Handyman route and open project lightbox
+  useEffect(() => {
+    document.title = selectedProject
+      ? `${selectedProject.title} – Matt Moniz Handyman`
+      : "Matt Moniz – Handyman & Custom Carpentry Services";
+  }, [selectedProject]);
+
   // Fetch latest cloud project cards & photos directly from GitHub Cloud on mount
   useEffect(() => {
-    fetch(`${CLOUD_PROJECTS_URL}?t=${Date.now()}`, { cache: "no-store" })
+    const controller = new AbortController();
+    fetch(`${CLOUD_PROJECTS_URL}?t=${Date.now()}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then((rawProjects) => {
         if (Array.isArray(rawProjects) && rawProjects.length > 0) {
@@ -44,6 +58,7 @@ const Handyman = () => {
         }
       })
       .catch(() => {});
+    return () => controller.abort();
   }, []);
 
   // Open project modal automatically if ?project=<id> is in the URL
@@ -411,26 +426,30 @@ const Handyman = () => {
         }}
       />
 
-      {/* In-Browser Project Edit Modal (Local Dev) */}
-      <ProjectEditModal
-        project={editingProject}
-        allProjects={projectsList}
-        isOpen={!!editingProject}
-        onClose={() => setEditingProject(null)}
-        onSaved={(updatedProjects) => {
-          const resolved = updatedProjects.map((p) => ({
-            ...p,
-            coverImage: resolveHandymanImage(p.coverImage),
-            rawCoverImage: p.coverImage,
-            images: (p.images || []).map((img) => ({
-              ...img,
-              file: resolveHandymanImage(img.file),
-              rawFile: img.file,
-            })),
-          }));
-          setProjectsList(resolved);
-        }}
-      />
+      {/* In-Browser Project Edit Modal (Local Dev Only) */}
+      {import.meta.env.DEV && ProjectEditModal && editingProject && (
+        <Suspense fallback={null}>
+          <ProjectEditModal
+            project={editingProject}
+            allProjects={projectsList}
+            isOpen={!!editingProject}
+            onClose={() => setEditingProject(null)}
+            onSaved={(updatedProjects) => {
+              const resolved = updatedProjects.map((p) => ({
+                ...p,
+                coverImage: resolveHandymanImage(p.coverImage),
+                rawCoverImage: p.coverImage,
+                images: (p.images || []).map((img) => ({
+                  ...img,
+                  file: resolveHandymanImage(img.file),
+                  rawFile: img.file,
+                })),
+              }));
+              setProjectsList(resolved);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Footer */}
       <footer className="border-t border-white/10 bg-[#090325] py-10 px-4 sm:px-8 mt-16 text-center text-xs text-secondary space-y-3">

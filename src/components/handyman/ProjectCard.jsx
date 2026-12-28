@@ -1,33 +1,9 @@
-import { resolveHandymanImage } from "../../data/handymanProjects";
-
-export function detectPhotoStage(img, index, total) {
-  if (!img) return null;
-  if (img.stage) return img.stage;
-  const text = `${img.caption || ""} ${img.file || ""}`.toLowerCase();
-  if (/before|stripped|demo|rough opening|initial framing|subfloor prep/.test(text)) {
-    return "Before / Prep";
-  }
-  if (/prep|framing|alignment|spackling|sanding|primed|joinery|underlayment/.test(text)) {
-    return "In Progress";
-  }
-  if (/completed|finished|overview|final|harvest/.test(text) || (index === 0 && total > 1)) {
-    return "Finished Result";
-  }
-  return null;
-}
-
-export function hasBeforeAndAfter(project) {
-  const images = project?.images || [];
-  if (images.length < 2) return false;
-  const stages = images.map((img, i) => detectPhotoStage(img, i, images.length));
-  const hasEarly = stages.some((s) => s === "Before / Prep" || s === "In Progress");
-  const hasFinished = stages.some((s) => s === "Finished Result");
-  return hasEarly && hasFinished;
-}
+import { getSizedHandymanImage, hasBeforeAndAfter } from "../../data/handymanProjects";
 
 const ProjectCard = ({ project, onSelect, onEdit }) => {
-  const coverSrc = resolveHandymanImage(
-    project.coverImage || project.images?.[0]?.file || project.images?.[0]?.src
+  const coverSrc = getSizedHandymanImage(
+    project.coverImage || project.images?.[0]?.file || project.images?.[0]?.src,
+    800
   );
   const photoCount = project.images?.length || 1;
   const showBeforeAfterBadge = hasBeforeAndAfter(project);

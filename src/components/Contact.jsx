@@ -8,21 +8,44 @@ import { slideIn } from "../utils/motion";
 
 const Contact = () => {
   const formRef = useRef();
+  const lastSubmitRef = useRef(0);
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
+    websiteHoneypot: "",
   });
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({ type: "", text: "" });
 
   const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-    setForm({ ...form, [name]: value });
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setStatus({ type: "", text: "" });
+
+    // Silent anti-bot honeypot check
+    if (form.websiteHoneypot) {
+      setStatus({
+        type: "success",
+        text: "Thank you! I will get back to you as soon as possible.",
+      });
+      return;
+    }
+
+    // 30s client-side cooldown
+    const now = Date.now();
+    if (now - lastSubmitRef.current < 30000) {
+      setStatus({
+        type: "error",
+        text: "Please wait a moment before sending another message.",
+      });
+      return;
+    }
+
     setLoading(true);
 
     emailjs
@@ -36,22 +59,30 @@ const Contact = () => {
           to_email: "monizri@gmail.com",
           message: form.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY_ID
+        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY_ID }
       )
       .then(
         () => {
+          lastSubmitRef.current = Date.now();
           setLoading(false);
-          alert("Thank You. I will get back to you as soon as possible.");
+          setStatus({
+            type: "success",
+            text: "Thank you! Your message has been sent and I'll get back to you soon.",
+          });
           setForm({
             name: "",
             email: "",
             message: "",
+            websiteHoneypot: "",
           });
         },
         (err) => {
           setLoading(false);
-          console.log(err);
-          alert("Something went wrong");
+          console.error("EmailJS Error:", err);
+          setStatus({
+            type: "error",
+            text: "Something went wrong while sending your message. Please try again.",
+          });
         }
       );
   };
@@ -64,11 +95,39 @@ const Contact = () => {
       >
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
+
+        {status.text && (
+          <div
+            role="status"
+            className={`mt-6 p-4 rounded-xl text-sm border ${
+              status.type === "success"
+                ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-300"
+                : "bg-red-950/40 border-red-500/30 text-red-300"
+            }`}
+          >
+            {status.text}
+          </div>
+        )}
+
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className="mt-12 flex flex-col gap-8"
+          className="mt-10 flex flex-col gap-8"
         >
+          {/* Hidden anti-spam honeypot */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              type="text"
+              name="websiteHoneypot"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.websiteHoneypot}
+              onChange={handleChange}
+            />
+          </div>
+
           <label htmlFor="name" className="flex flex-col">
             <span className="text-white font-medium mb-4">Your Name</span>
             <input
@@ -80,7 +139,7 @@ const Contact = () => {
               placeholder="What's your name?"
               required
               minLength={2}
-              className="bg-tertiary py-4 px-6 rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-4 px-6 rounded-lg outline-none border-none font-medium text-white"
             />
           </label>
 
@@ -94,7 +153,7 @@ const Contact = () => {
               onChange={handleChange}
               placeholder="What's your email address?"
               required
-              className="bg-tertiary py-4 px-6 rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-4 px-6 rounded-lg outline-none border-none font-medium text-white"
             />
           </label>
 
@@ -109,12 +168,13 @@ const Contact = () => {
               placeholder="Feel free to reach out via email"
               required
               minLength={10}
-              className="bg-tertiary py-4 px-6 rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-4 px-6 rounded-lg outline-none border-none font-medium text-white"
             />
           </label>
           <button
             type="submit"
-            className="bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl"
+            disabled={loading}
+            className="bg-tertiary hover:bg-[#1f1945] disabled:opacity-50 py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl transition-colors cursor-pointer"
           >
             {loading ? "Sending..." : "Send"}
           </button>
@@ -124,4 +184,5 @@ const Contact = () => {
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+const WrappedContact = SectionWrapper(Contact, "contact");
+export default WrappedContact;

@@ -1,6 +1,4 @@
-import React from "react";
 import { Link } from "react-router-dom";
-
 import {
   VerticalTimeline,
   VerticalTimelineElement,
@@ -61,7 +59,6 @@ const Experience = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        {/* <p className={styles.sectionSubText}>What have I done so far.</p> */}
         <h2 className={styles.sectionHeadText}>Work Experience.</h2>
       </motion.div>
 
@@ -76,4 +73,5 @@ const Experience = () => {
   );
 };
 
-export default SectionWrapper(Experience, "work");
+const WrappedExperience = SectionWrapper(Experience, "work");
+export default WrappedExperience;

@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import { resolveHandymanImage } from "../../data/handymanProjects";
-import { detectPhotoStage, hasBeforeAndAfter } from "./ProjectCard";
+import {
+  resolveHandymanImage,
+  getSizedHandymanImage,
+  detectPhotoStage,
+  hasBeforeAndAfter,
+} from "../../data/handymanProjects";
 
 const ProjectModal = ({ project, onClose, onInquire, onEdit }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -310,8 +314,9 @@ const ProjectModal = ({ project, onClose, onInquire, onEdit }) => {
                     }`}
                   >
                     <img
-                      src={resolveHandymanImage(img.file || img.src)}
+                      src={getSizedHandymanImage(img.file || img.src, 300)}
                       alt={img.caption || `Thumbnail ${idx + 1}`}
+                      loading="lazy"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />

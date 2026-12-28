@@ -40,7 +40,9 @@ function localProjectEditorPlugin() {
                       res.writeHead(403, { 'Content-Type': 'application/json' })
                       return res.end(JSON.stringify({ error: `Access denied. Restricted to ${allowedEmail}` }))
                     }
-                  } catch (e) {}
+                  } catch {
+                    // Fall through to 401 response
+                  }
                   res.writeHead(401, { 'Content-Type': 'application/json' })
                   return res.end(JSON.stringify({ error: 'Invalid Google token' }))
                 }
@@ -77,9 +79,17 @@ function localProjectEditorPlugin() {
 
                 if (action === 'scan-album') {
                   const albumUrl = data.albumUrl || 'https://photos.app.goo.gl/rzsCye2XgjAZUvW69'
-                  const resp = await fetch(albumUrl, { redirect: 'follow' })
+                  const parsed = new URL(albumUrl)
+                  if (
+                    parsed.protocol !== 'https:' ||
+                    (parsed.hostname !== 'photos.app.goo.gl' && parsed.hostname !== 'photos.google.com')
+                  ) {
+                    res.writeHead(400, { 'Content-Type': 'application/json' })
+                    return res.end(JSON.stringify({ error: 'Disallowed album URL host.' }))
+                  }
+                  const resp = await fetch(parsed.toString(), { redirect: 'follow' })
                   const html = await resp.text()
-                  const matches = html.match(/https:\/\/lh3\.googleusercontent\.com\/pw\/[a-zA-Z0-9_\-]+/g) || []
+                  const matches = html.match(/https:\/\/lh3\.googleusercontent\.com\/pw\/[a-zA-Z0-9_-]+/g) || []
                   const uniquePhotos = Array.from(new Set(matches)).map((u) => `${u}=w1600-h1600-no`)
 
                   res.writeHead(200, { 'Content-Type': 'application/json' })
@@ -149,13 +159,4 @@ function localProjectEditorPlugin() {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), localProjectEditorPlugin()],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
-        },
-      },
-    },
-  },
 })
